@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* MindRush light theme */
+  --text: #655c79;
+  --text-h: #241b3b;
+  --bg: #fbf9ff;
+  --surface: #ffffff;
+  --surface-2: #f4efff;
+  --border: #e9e1f5;
+  --code-bg: #f4f0fa;
+
+  /* Vibrant pastel accents */
+  --accent: #9665ed;
+  --accent-bg: rgba(150, 101, 237, 0.12);
+  --accent-border: rgba(150, 101, 237, 0.45);
+
+  --pink: #f28ab8;
+  --blue: #79b9f8;
+  --mint: #78d9bd;
+  --yellow: #f6cf75;
+  --social-bg: rgba(244, 239, 255, 0.7);
+
+  --success: #36b98c;
+  --danger: #ed718d;
+  --warning: #e7ad4b;
+
+  --shadow:
+    rgba(73, 48, 112, 0.08) 0 10px 30px,
+    rgba(73, 48, 112, 0.04) 0 3px 8px;
+
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --heading: 'Space Grotesk', system-ui, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/1.6 var(--sans);
+  letter-spacing: 0.1px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 15px;
+  }
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  --text: #c2bad5;
+  --text-h: #f6f0ff;
+  --bg: #171426;
+  --surface: #211d35;
+  --surface-2: #2b2544;
+  --border: #3a3154;
+  --code-bg: #2c2640;
+
+  --accent: #b18aff;
+  --accent-bg: rgba(177, 138, 255, 0.16);
+  --accent-border: rgba(177, 138, 255, 0.5);
+
+  --pink: #f49bc8;
+  --blue: #8bc9ff;
+  --mint: #80e0c5;
+  --yellow: #f6d58c;
+
+  --social-bg: rgba(47, 40, 70, 0.7);
+
+  --success: #64d7ac;
+  --danger: #ff91a8;
+  --warning: #f6ca76;
+
+  --shadow:
+    rgba(0, 0, 0, 0.25) 0 12px 35px,
+    rgba(0, 0, 0, 0.15) 0 3px 8px;
+
+  color-scheme: dark;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent-border);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: var(--text-h);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -1.5px;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0;
+}
+
+/* Utility styles */
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+::selection {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+/* Smooth interactions */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
