@@ -24,6 +24,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5175",
         "http://127.0.0.1:5175",
+        "https://mind-rush-navy.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
