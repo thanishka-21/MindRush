@@ -12,6 +12,17 @@ load_dotenv(env_path)
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+# Use the installed PyMySQL driver
+if DATABASE_URL:
+    if DATABASE_URL.startswith("mysql://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "mysql://", "mysql+pymysql://", 1
+        )
+    elif DATABASE_URL.startswith("mysql+mysqldb://"):
+        DATABASE_URL = DATABASE_URL.replace(
+            "mysql+mysqldb://", "mysql+pymysql://", 1
+        )
+
 engine = None
 SessionLocal = None
 
