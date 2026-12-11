@@ -55,7 +55,7 @@ def health_check():
 
     if engine is None:
         return {
-            "status": "running",
+            "status": "unhealthy",
             "database": "not configured",
             "service": "MindRush API",
         }
@@ -70,7 +70,9 @@ def health_check():
             "service": "MindRush API",
         }
 
-    except Exception:
+    except Exception as e:
+        print("DATABASE CONNECTION ERROR:", repr(e), flush=True)
+
         return {
             "status": "unhealthy",
             "database": "disconnected",
