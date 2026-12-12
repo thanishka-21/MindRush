@@ -30,3 +30,14 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Internship Details
+
+- **Internship ID:** CIS645
+- **Project Name:** MindRush
+- **Project Type:** Full Stack Web Development
+
+## Project Links
+
+- **GitHub Repository:** https://github.com/thanishka-21/MindRush
+- **Live Website:** https://mind-rush-navy.vercel.app/
+- **Backend API:** https://mindrush-backend-xfru.onrender.com/
