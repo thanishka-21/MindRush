@@ -3,7 +3,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from app.database.session import engine
+from app.database.session import Base, engine
+from app.models import models
+
 from app.routes.auth import router as auth_router
 from app.routes.colleges import router as colleges_router
 from app.routes.quizzes import router as quizzes_router
@@ -30,6 +32,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# Automatically create database tables
+@app.on_event("startup")
+def create_tables():
+    if engine is not None:
+        Base.metadata.create_all(bind=engine)
+        print("MindRush database tables created successfully!", flush=True)
 
 
 # Register existing API routes
